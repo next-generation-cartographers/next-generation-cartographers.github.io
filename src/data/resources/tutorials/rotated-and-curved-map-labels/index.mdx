@@ -1,0 +1,175 @@
+---
+title: "Rotate and curve the map labels - When and How?"
+description: |
+  This tutorial is divided into three parts. First, the tutorial defines the differences between a horizontal label, a rotated label, and a curved label. Then, the tutorial lists factors you have to consider if you want to rotate or curve your labels. Finally, this tutorial ends with a simple guide  to help readers find those settings in ArcGIS Pro, QGIS, and Adobe Illustrator.
+publicationDate: 2026-11-21
+authors:
+  - zhaoxu-sui
+reviewers:
+  - juliane-cron
+summary: |
+  Labelling maps can be a challenging task, but this tutorial walks you through the process step-by-step. It will help you to keep your map labels neat, clear–and, to be frank, quite handsome as well.
+keywords:
+  - map design
+  - map labels
+  - label orientation
+  - how to curve and rotate
+---
+
+import Figure from "../../../../components/Figure.astro";
+import figure1 from "./figure-1.webp";
+import figure2 from "./figure-2.webp";
+import figure3 from "./figure-3.webp";
+import figure4 from "./figure-4.webp";
+import figure5 from "./figure-5.webp";
+import figure6 from "./figure-6.webp";
+import figure7 from "./figure-7.webp";
+import figure8 from "./figure-8.webp";
+import figure9 from "./figure-9.webp";
+
+This tutorial is divided into three parts. First, the tutorial defines the differences between a horizontal label, a rotated label, and a curved label. Then, the tutorial lists factors you have to consider if you want to rotate or curve your labels. Finally, this tutorial ends with a simple guide to help readers find those settings in ArcGIS Pro, QGIS, and Adobe Illustrator.
+
+## Step 1 What are horizontal, rotated, and curved labels?
+
+People might find it easy to define these three things, but the fact is a little bit complicated. When we make maps, the default way that cartographers place labels on the map are straight, and horizontal ones. The terminologies might be different from case to case, and some might be confusing. In this tutorial, I define the three types of the labels in the figure below (Figure 1).
+
+<Figure caption="Figure 1. Three types of labels visualized - Horizontal / Rotated / Curved. This visual showcases the differences of these options, and those do not constitute any design recommendations.">
+  <img src={figure1.src} />
+</Figure>
+
+- Horizontal label: A label with every character/letter/glyph standing upright consistently. The label is horizontal to the bottom edge of the map or display, and vertical to the side edge. In some software, they frame this type of label as a straight label.
+- Rotated label: A label with every character/letter/glyph standing with the same rotated angle consistently. In other words, the label itself is spinned, but everything inside of the label should be consistently forward to a certain angle. In some software, they also call this a paralleled label because for most of the time, rotated labels parallel to the line features.
+- Curved label: A label with each character/letter/glyph forwards to a different angle. Typically the change of the angle is in a progressive manner. A curved label is somewhat rotated, but the levels of rotation are different for different portions of a label, so it is harder to say.
+
+The easier way to identify whether a label is rotated or curved is by asking the following two questions:
+
+- Is the label itself angled? [Yes: Rotated or Curved, No: Horizontal, Maybe: Curved]
+- Are the components within the label angled in different degrees? [Yes: Curved, No: Horizontal or Rotated]
+  In the next step, I introduce the factors that you should consider if you are not sure whether you want to make a label curved or rotated?
+
+## Step 2: Consider the following aspects to decide whether you want to make a curved or rotated label.
+
+I want to introduce several factors here:
+
+<ol type="A">
+  <li>Nature of geographical features</li>
+  <li>Geometry of geographical features</li>
+  <li>Length of the label</li>
+  <li>Orientation of the Map</li>
+  <li>Script and Culture</li>
+  <li>The Vibe 😊</li>
+</ol>
+
+Please be aware that these are no rigid conventions! How you determine a label should be curved and rotated are context dependent. You are always encouraged to challenge the norms, and fuse your personal preferences into map designs, just like those remarkable feminist, queer, and radical cartographers who always encourage us to do.
+
+### A. Nature of the Geographical Features
+
+What are some properties of geographical features? Whether it is a river, a lake, a settlement, a highway, a state, or a mountain? Traditionally, people would take that into consideration. For example, horizontal labels are more preferred in many of the artificial geographical features, such as those that are more visible, like a city or a town; or something that is pretty abstract that you cannot see through your eyes, such as districts, countries, and provinces. Other features, especially for some physical features, people use curved labels more, like rivers, and mountains, but that is also relevant to the next topic I want to draw – the geometry/shape of the geographical features.
+
+### B. Geometry of the Geographical Features
+
+You cannot label places if there is no space for you to label, right? We have to see whether the shape of the feature is suitable for your label, and that could be split into separate treatments toward point symbols, line symbols, and polygon symbols (Figure 2).
+
+<Figure
+  caption="Figure 2. Examples of placing labels for point features - curving cities labels along south France (a), line features - curving river labels in Morocco (b), and polygon features - curving first-level subdivision labels of Democratic Republic of Congo (c) compared to horizontal labels (d). Labeling administrative regions is always debatable, and depending on the purposes, standards, and audiences, there is no single best solution.
+"
+>
+  <img src={figure2.src} />
+</Figure>
+
+To inspire you more, I illustrate geometries for point symbols (B1) line symbols (B2), and polygon symbols (B3).
+
+#### B1: Point Symbol: Ask yourself these questions when you want to label a point.
+
+- How close are those points along each other?
+- Do you see obvious gaps between the points that could fit a label?
+- For that gap, can you place a horizontal label, or a rotated label?
+- If you do that label, do you have the space to do the label for other points?
+- If you don’t, shall a curved label work for you?
+- If you label this one with curvature, do you label the neighboring ones in curves?
+- If your label is close to a water or ocean, do you place the label in the water?
+
+B1 Case Study: Pearl River Delta in China
+Pearl River Delta is a really dense megapolitan area in Southern China, with several really big cities neighboring each other – Guangzhou, Foshan, Zhongshan, Macau, Zhuhai, Shenzhen, Dongguan. Look at the following designs of horizontal, rotated, and curved labels (Figure 3) and ask yourself, which one do you prefer? If you don’t like any of these designs, do you have an alternative solution? Remember that you can also use a mixture of horizontal, rotated, and curved labels.
+
+<Figure caption="Figure 3. Three different designs for settlement points in the Pearl River Delta, China">
+  <img src={figure3.src} />
+</Figure>
+
+#### B2: Line Symbol: Ask yourself these questions when you want to label a line.
+
+- In which segment of a line you can place a horizontal or rotated label?
+- In which segment of a line you can place a curved label? If the line is super curvy?
+- Is the line angled to a direction? Are other lines angled to that direction as well?
+  B2 Case Study: Manhattan Streets in NYC, United States
+  Many streets and avenues in New York are straight but angled to a certain position. Please look at Figure 4, and imagine placing horizontal, rotated, and curved labels. Then, ask yourself, which one do you prefer?
+
+<Figure caption="Figure 4. Streets and avenues in midtown Manhattan, New York. It is obvious that rotated labels are the best option to be placed on the map.">
+  <img src={figure4.src} />
+</Figure>
+
+#### B3: Polygon Symbol: Ask yourself these questions when you want to label a polygon.
+
+- If you want to label horizontally straight, is the polygon wide enough for you to do it in enough space?
+- If not, can you rotate the straight label, so the polygon is stretched enough in a certain direction for you to label?
+- If the polygon is too irregular, does a curved label work?
+  B3 Case Study: The shape of a country.
+  Political geographers have argued for a long time on how the shape of the country can cast an effect on their strength of political control, but as cartographers, we care more about the aesthetics and legibility. See the image of countries below, and consider what type of labels work the best (horizontal, rotated, curved) for these countries (Figure 5). Do you agree with the label choices in the figure? If you want to redesign a label for a country like Vietnam, Norway, or Chile, do you label it with curvature and rotation?
+
+<Figure caption="Figure 5. Examples of countries within different shapes in the continental Southeast Asia. You can read this article on the Five Types of Territorial Morphology. [Why it’s Always Chile in Norway - Big Think](https://bigthink.com/strange-maps/595-its-always-chile-in-norway-the-five-types-of-territorial-morphology/).">
+  <img src={figure5.src} />
+</Figure>
+
+### C. Length of the Label
+
+In many scenarios, shorter labels possess more freedom for you to experiment with all labels – horizontal, rotated, or curved. However, that doesn’t mean that you have to always place a label in a curve for a long label. In many cases, you can convert a curved long label into a stacked multi-part label (e.g. Sierra Madre, San Luis Potosi, Port Elizabeth). Here, “stack” means you separate a label into multiple rows.
+
+### D. Orientation of the Layout
+
+The orientation matters a lot to decide whether you want to rotate or not. For example, where is the north, and should you put your labels against the north? If you have a map of a country, or a continent, you may want to place labels vertical to the longitudinal lines, and parallel to the latitude lines. If you want to show a different worldview or convey a different message, you might have to experiment with rotations (Figure 6). If you label on an interactive screen displayed on the phone, you might want to place labels horizontally so the users do not need to rotate the phone to chase the tilted labels.
+
+<Figure caption="Figure 6. An example of Sumer's worldview, featuring places that share close commercial connections to the Sumers, written in Sumer. Labels follow the coastline of the gulf, which is also oblique under this perspective. The labels are Akkad, Sumer, Elam, Dilmun, Marhashi, Magan, and Meluhha from left to right.">
+  <img src={figure6.src} />
+</Figure>
+
+### E. Script and Culture
+
+If your map is labelled differently than Latin, Greek, or Cyrillic, I recommend you look for any traditions for label rotations and curvatures in their map-making culture. Sometimes, using Google translate and finding maps in their scripts would be a good practice for you to see those. For example, in East Asian traditions, labels can be vertical for Mongolian script, Chinese characters, Korean Hangul Alphabet, Japanese Hiragana and Katakana alphabet. When labels are read from top to bottom, it is important to keep the individual glyph up straight. Similarly, in Arabic and Persian script, curvature is encouraged for many large features, like water bodies with extended kashidas featured between the glyphs. See my article here for more information (Sui and Lessani 2025).
+
+### F. Vibe
+
+While all those factors above could influence your choice or not, I think the most important one is the vibe. By having that experience of labelling more and more, it would be easier for you to intuitively choose the style you like and suit the purpose of the map. Sometimes, that purpose, visual hierarchy, and audience could be all a part of the vibe that you could look for. A hiking reference map published by National Geographic is different from a map made for Moscow Metro.
+While I have introduced basic principles and factors for curving and rotating map labels, placing a label itself is more complex than this. In the next section, I introduce a little bit on where to find those options in the mainstream mapping software, ArcGIS Pro, QGIS, and Adobe Illustrator.
+
+## Step 3: Find those options on ArcGIS Pro, QGIS, and Adobe Illustrator
+
+### A. ArcGIS Pro
+
+In ArcGIS Pro, there is a dedicated label properties panel that features all different placement functions. To access the panel, simply right-click your feature layer in the contents panel and click on the “Labeling Properties”. Click on the “Position” tab, and you will find relevant settings to rotate or curve your labels (Figure 7).
+
+<Figure caption="Figure 7. The label properties > Position panel for a feature layer (“Roads_Colored”) within ArcGIS Pro. Figure 7 (a) shows some of the default placement settings if you are certain about the types of your features, such as rivers, streets, and contours. Selecting “Street placement” will automatically rotate your labels parallel to the line, with an offset from the center, such as what I showed in Figure 4. Selecting “Contour placement” will rotate your labels parallel to the line, but also on the center of the line without any offset. Selecting “River placement” can help you curve your labels that suit the curvature of the line, with an offset from the line center, like what I showed in Figure 3 (b). If your data does not belong to any of those categories, i.e. administrative division polygons, mountain shapes, etc, you can keep “regular placement” and choose any options in the drop-down menu in Figure 7 (b). The little thumbnails on the left of the image can guide you to rotate or curve your labels.">
+  <img src={figure7.src} />
+</Figure>
+
+### B. QGIS
+
+Adjusting labels are really intuitive and easy in QGIS. Once you have your layer loaded, you can right-click your layer on the layers panel and open up the “Layer Properties” window. Here, you can select the “Labels” tab on the left, and choose the “Placement” on the center-left list of sub-tabs (Figure 8).
+
+<Figure caption="Figure 8. The Layer properties > Labels > Placement window for a layer (“Roads_Colored”) within QGIS. Here, three options show up in the general settings. The parallel labels are rotated labels. Curved labels and horizontal labels are other options. The software automatically assigns the best labeling strategies according to the type of the data that you have, but you can always adjust these settings manually in those windows.">
+  <img src={figure8.src} />
+</Figure>
+
+### C. Adobe Illustrator
+
+The most straightforward way is to use the type tool to type labels in a box. You can use this tool to directly create horizontal labels. You are also welcomed to select the type box and drag the outer corners to rotate it.
+
+<Figure caption="Figure 9. The tool panel and the relevant tools to place labels within Adobe Illustrator. If you want to create curvy labels, you can use pen tool and curvature tool to draw a curvy path on the canvas. Then, click the type tool, and click the curvy path to fill out the label content. Please be reminded that all these tools have their own shortcuts. Using those shortcuts can save you a lot of time!">
+  <img src={figure9.src} />
+</Figure>
+
+Sometimes, map designers use more typographic techniques, such as label tracking, reflecting, and shearing to make them more vivid and effective. I recommend Daniel Huffman’s tutorials on fundamental label placement [Fundamentals of Label Placement (Live Carto, Episode #6)](https://www.youtube.com/watch?v=aFjeG-cFclg) and Eduard Imhof’s article (1975) for a more comprehensive overview of how to do labelling. However, there is never an absolute right or wrong answer to make these decisions, and I am sure more creative and unexpected approaches are welcomed in our cartographer community.
+
+## Sources
+
+- Imhof, E. (1975). Positioning names on maps. The American Cartographer, 2(2), 128-144.
+- Sui, Z., & Lessani, M. N. (2025). Design Principles of Kashida Justification: A Unique Technique in Arabic and Persian Mapping. Cartographic Perspectives, (107), 54–63. https://doi.org/10.14714/CP107.2055
