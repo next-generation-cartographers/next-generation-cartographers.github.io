@@ -1,6 +1,5 @@
 ---
-title: "How to improve the visual hierarchy of your maps
-"
+title: "How to improve the visual hierarchy of your maps"
 description: "When making a map, you can guide the readers to what matters most by having a clear visual hierarchy. This tutorial helps you design an effective hierarchy."
 publicationDate: 2026-06-03
 authors:
