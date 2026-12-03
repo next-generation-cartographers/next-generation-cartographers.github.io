@@ -38,6 +38,10 @@ export const navigationLinks: NavigationItem[] = [
       { href: "/resources/map-tutorials", label: "NGC Map Tutorials" },
       { href: "/resources/papers", label: "Papers and Publications" },
       {
+        href: "/resources/30daymapchallenge/2026",
+        label: "30 Day Map Challenge 2026",
+      },
+      {
         href: "/resources/30daymapchallenge/2025",
         label: "30 Day Map Challenge 2025",
       },
