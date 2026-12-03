@@ -179,7 +179,7 @@ const centroids = featureCollection(
           const feature = e.features?.[0];
           const { properties, geometry } = feature!;
           const { members, countryName, countryCode } = properties;
-          const membersList = JSON.parse(members)
+          const membersList = members
             .map((m: { name: string }) => `<li>${m.name}</li>`)
             .join("");
 
